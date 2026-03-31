@@ -1,0 +1,30 @@
+{
+  "name": "visagismo-ia-mvp",
+  "version": "1.0.0",
+  "description": "MVP de automação de visagismo via IA com chatbot, upload de imagens, PDF e envio por e-mail.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "visagismo",
+    "ia",
+    "render",
+    "mvp"
+  ],
+  "author": "Humberto Habib",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.0",
+    "pdfkit": "^0.15.0",
+    "sharp": "^0.33.5",
+    "uuid": "^11.0.5"
+  }
+}

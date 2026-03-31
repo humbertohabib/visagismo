@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visagismo IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero__copy">
+          <span class="eyebrow">MVP de automação de visagismo</span>
+          <h1>Seu consultor digital de imagem pessoal em minutos.</h1>
+          <p>
+            Responda ao chatbot, envie duas fotos e receba uma análise facial,
+            recomendações de estilo, simulação visual e PDF final em português.
+          </p>
+          <div class="hero__badges">
+            <span>pt-BR</span>
+            <span>Render ready</span>
+            <span>PDF automático</span>
+          </div>
+        </div>
+        <div class="hero__card">
+          <p class="hero__label">Fluxo do MVP</p>
+          <ol>
+            <li>Coleta guiada via chatbot</li>
+            <li>Upload frontal e perfil</li>
+            <li>Análise automatizada</li>
+            <li>Geração de preview e PDF</li>
+            <li>Entrega por e-mail</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="chatbot">
+          <div class="chatbot__header">
+            <div>
+              <p class="eyebrow">Chatbot</p>
+              <h2>Coleta do briefing</h2>
+            </div>
+            <span class="chatbot__status">Online</span>
+          </div>
+          <div class="chatbot__messages" id="chatMessages"></div>
+        </div>
+
+        <form id="visagismoForm" class="form">
+          <div class="grid">
+            <label>
+              <span>Nome</span>
+              <input name="nome" type="text" placeholder="Ex: Carlos Souza" required />
+            </label>
+            <label>
+              <span>E-mail</span>
+              <input name="email" type="email" placeholder="voce@exemplo.com" required />
+            </label>
+            <label>
+              <span>Tipo de cabelo</span>
+              <select name="tipoCabelo" required>
+                <option value="">Selecione</option>
+                <option>Liso</option>
+                <option>Ondulado</option>
+                <option>Cacheado</option>
+                <option>Crespo</option>
+              </select>
+            </label>
+            <label>
+              <span>Comprimento atual</span>
+              <select name="comprimentoAtual" required>
+                <option value="">Selecione</option>
+                <option>Curto</option>
+                <option>Médio</option>
+                <option>Longo</option>
+              </select>
+            </label>
+            <label>
+              <span>Barba</span>
+              <select name="barba" required>
+                <option value="">Selecione</option>
+                <option>Sem barba</option>
+                <option>Barba curta</option>
+                <option>Barba média</option>
+                <option>Barba longa</option>
+              </select>
+            </label>
+            <label>
+              <span>Preferência pessoal</span>
+              <select name="preferencia" required>
+                <option value="">Selecione</option>
+                <option>Social</option>
+                <option>Moderno</option>
+                <option>Ousado</option>
+              </select>
+            </label>
+            <label class="grid__full">
+              <span>Objetivo</span>
+              <select name="objetivo" required>
+                <option value="">Selecione</option>
+                <option>Parecer mais sério</option>
+                <option>Parecer mais jovem</option>
+                <option>Parecer mais estiloso</option>
+                <option>Transmitir autoridade</option>
+                <option>Transmitir leveza</option>
+              </select>
+            </label>
+            <label class="grid__full">
+              <span>Observações adicionais</span>
+              <textarea
+                name="observacoes"
+                rows="3"
+                placeholder="Conte algo que o barbeiro ou visagista deveria considerar."
+              ></textarea>
+            </label>
+            <label>
+              <span>Foto frontal</span>
+              <input name="fotoFrontal" type="file" accept="image/png,image/jpeg,image/webp" required />
+            </label>
+            <label>
+              <span>Foto lateral</span>
+              <input name="fotoPerfil" type="file" accept="image/png,image/jpeg,image/webp" required />
+            </label>
+          </div>
+
+          <button type="submit" class="button">Gerar projeto de visagismo</button>
+          <p class="form__hint">
+            Se o SMTP não estiver configurado, o sistema entrega links de download para o preview e o PDF.
+          </p>
+        </form>
+      </section>
+
+      <section id="result" class="result hidden">
+        <div class="result__header">
+          <div>
+            <p class="eyebrow">Resultado</p>
+            <h2>Projeto gerado com sucesso</h2>
+          </div>
+          <a id="pdfLink" class="button button--ghost" target="_blank" rel="noreferrer">Abrir PDF</a>
+        </div>
+        <div class="result__body">
+          <img id="previewImage" alt="Prévia do projeto de visagismo" />
+          <div class="result__content" id="resultContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
